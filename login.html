@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoginUI</title>
+    <style>
+  .login-tab{
+    
+     background-color:rgb(92, 214, 216);
+     border-radius:10px;
+     padding: 25px;
+     width: 70%;
+    margin: 100px auto;
+     
+  }
+  .user-tab{
+    width: 50%;
+    height: 10%;
+    background-color: #b6d8d5;
+      padding: 10px;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+  }
+  .user-tab:hover
+  button {
+            width: 20%;
+            padding: 5px;
+            background-color: #458f8a;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    
+        .pass-tab{
+            border-radius: 10px;
+            width: 50%;
+            height: 10%;
+            background-color: #458f8a;
+           padding: 10px;
+           transition: all 0.3s ease;
+        }
+        .user-tab:hover, 
+    .pass-tab:hover {
+        background-color: #eaaa98;
+        box-shadow: 0 0 8px rgba(0, 123, 255, 0.4);
+        transform: scale(1.02);
+    }
+    </style>
+</head>
+<body style="background-color: #52afb6;">
+    <header>
+        <h1 style="font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;">welcome</h1>
+    </header>
+    <main>
+        <div class="login-tab">
+         <form onsubmit="return validateform()">
+
+         <div class="user-tab" >
+           <label>User Name</label>
+           <input type="text" id="username">
+         </div>
+          <div class="pass-tab">
+          <label>Password</label>
+          <input type="password" id="password">
+          </div>
+         <p class="error" id="errorMsg"></p>
+
+            <button type="submit">Login</button>
+         </form>
+        </div>
+    </main>
+    <script>
+        function validateform(){
+            let username=document.getElementById("username").value;
+            let password=document.getElementById("password").value;
+            let error=document.getElementById("errorMsg");
+            if(username=== "" || password ===""){
+                error.innerText="All fields are required";
+                return false;
+            }
+            if(password.length<6){
+                error.innerText="Password must be at least 6 character";
+                return false;
+            }
+            alert("Login successful");
+            return true;
+        }
+    </script>
+</body>
+</html>
